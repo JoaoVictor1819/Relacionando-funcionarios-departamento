@@ -24,6 +24,7 @@ public class ProjetoRequesteDto {
     @NotBlank(message = "Descreva como funciona o projeto criado")
     public String descricao;
 
+    @NotBlank(message = "O id do funcionario e obrigatorio para cadastrar o projeto")
     public List<Long> idFuncionario;
 
     @NotNull(message = "O prazo final do projeto e obrigatorio")
