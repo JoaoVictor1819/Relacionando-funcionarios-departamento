@@ -19,15 +19,18 @@ public class DepartamentoSevice {
 
     private final DepartamentoRepository departamentoRepository;
 
-    public void saveDepartamento(DepartamentoRequestDto dtoDepartamento) {
+    public DepartamentoResponseDto saveDepartamento(DepartamentoRequestDto dtoDepartamento) {
 
         validarNomeDepartamento(dtoDepartamento.getNome());
 
-         departamentoRepository.save(DepartamentoEntity.builder()
-                 .nome(dtoDepartamento.getNome())
-                 .salarioFixo(dtoDepartamento.getSalarioFixo())
-                 .descricao(dtoDepartamento.getDescricao())
-                 .build());
+        DepartamentoEntity departamentoEntity = DepartamentoEntity.builder()
+                .nome(dtoDepartamento.getNome())
+                .salarioFixo(dtoDepartamento.getSalarioFixo())
+                .descricao(dtoDepartamento.getDescricao())
+                .build();
+
+        DepartamentoEntity departamentoSave = departamentoRepository.save(departamentoEntity);
+        return toResponse(departamentoSave);
     }
 
 

@@ -2,6 +2,7 @@ package empresa.spring.jpa.controller;
 
 import empresa.spring.jpa.dto.departamentoDto.DepartamentoRequestDto;
 import empresa.spring.jpa.dto.departamentoDto.DepartamentoResponseDto;
+import empresa.spring.jpa.entity.departamento.DepartamentoEntity;
 import empresa.spring.jpa.service.DepartamentoSevice;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,17 +24,17 @@ public class DepartamentoController {
 
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Criar Departamento", description = "Metodo responsavel pela criacao dos departamentos")
-    public void saveDepartamento(@Valid  @RequestBody DepartamentoRequestDto dto){
-        departamentoSevice.saveDepartamento(dto);
+    public ResponseEntity<DepartamentoResponseDto> saveDepartamento(@Valid  @RequestBody DepartamentoRequestDto dto){
+        DepartamentoResponseDto departamentoResponseDto = departamentoSevice.saveDepartamento(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(departamentoResponseDto);
     }
 
     @GetMapping
     @Operation(summary = "Listar Departamentos", description = "Metodo responsavel por listar todos os departamentos")
-    @ResponseStatus(HttpStatus.OK)
-    public List<DepartamentoResponseDto> findAllDepartamentos(){
-        return departamentoSevice.findAllDepartamento();
+    public ResponseEntity<List<DepartamentoResponseDto>> findAllDepartamentos(){
+        List<DepartamentoResponseDto> departamentoResponseDtos = departamentoSevice.findAllDepartamento();
+        return ResponseEntity.status(HttpStatus.OK).body(departamentoResponseDtos);
 
     }
 
