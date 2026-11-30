@@ -31,9 +31,10 @@ public class DepartamentoController {
 
     @GetMapping
     @Operation(summary = "Listar Departamentos", description = "Metodo responsavel por listar todos os departamentos")
-    public ResponseEntity<List<DepartamentoResponseDto>> findAllDepartamentos(){
-        var departamento = departamentoSevice.findAllDepartamento();
-        return ResponseEntity.status(HttpStatus.OK).body(departamento);
+    @ResponseStatus(HttpStatus.OK)
+    public List<DepartamentoResponseDto> findAllDepartamentos(){
+        return departamentoSevice.findAllDepartamento();
+
     }
 
     @GetMapping("/search/name")
