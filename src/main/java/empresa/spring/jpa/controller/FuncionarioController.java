@@ -25,10 +25,10 @@ public class FuncionarioController {
 
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Criar Funcionario", description = "Metodo responsavel pela criacao de funcionarios")
-    public void saveFuncionario(@Valid @RequestBody FuncionariosRequestDto funcionarioDto){
-        funcionariosService.saveFuncionario(funcionarioDto);
+    public ResponseEntity<FuncionariosResponseDto> saveFuncionario(@Valid @RequestBody FuncionariosRequestDto funcionarioDto){
+       FuncionariosResponseDto funcionariosResponseDto = funcionariosService.saveFuncionario(funcionarioDto);
+       return ResponseEntity.status(HttpStatus.CREATED).body(funcionariosResponseDto);
     }
 
 

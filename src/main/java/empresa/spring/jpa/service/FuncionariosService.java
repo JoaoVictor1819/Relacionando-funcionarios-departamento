@@ -25,19 +25,22 @@ public class FuncionariosService {
     private final DepartamentoRepository departamentoRepository;
 
     @Transactional
-    public void saveFuncionario(FuncionariosRequestDto dtoFuncionario) {
+    public FuncionariosResponseDto saveFuncionario(FuncionariosRequestDto dtoFuncionario) {
         DepartamentoEntity departamento = departamentoRepository.findById(dtoFuncionario.getIdDepartamento())
                 .orElseThrow(() -> new ResouceExceptionHandler("Departamento não encontrado"));
 
         validarEmail(dtoFuncionario.getEmail());
 
-         funcionariosRepository.save(FuncionarioEntity.builder()
+        FuncionarioEntity funcionarioEntity = FuncionarioEntity.builder()
                 .nome(dtoFuncionario.getNome())
                 .idade(dtoFuncionario.getIdade())
                 .email(dtoFuncionario.getEmail())
                 .senha(dtoFuncionario.getSenha())
                 .departamento(departamento)
-                .build());
+                .build();
+
+        FuncionarioEntity funcionarioResponse = funcionariosRepository.save(funcionarioEntity);
+        return toResponse(funcionarioResponse);
     }
 
 
