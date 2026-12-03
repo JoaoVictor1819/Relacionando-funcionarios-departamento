@@ -26,10 +26,11 @@ public class ProjetoController {
 
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
+
     @Operation(summary = "Criar Projeto", description = "Metodo responsavel pela criacao de projetos")
-    public void saveProjeto(@Valid @RequestBody ProjetoRequesteDto dto){
-        projetoService.saveProjeto(dto);
+    public ResponseEntity<ProjetoResponseDto> saveProjeto(@Valid @RequestBody ProjetoRequesteDto dto){
+        ProjetoResponseDto response = projetoService.saveProjeto(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping

@@ -8,4 +8,5 @@ import java.util.List;
 public interface EnderecoRepository extends JpaRepository<EnderecoEntity, Long> {
 
     List<EnderecoEntity> findByEstadoContainingIgnoreCase(String estado);
+
 }

@@ -25,7 +25,7 @@ public class ProjetoService {
     private final FuncionariosRepository funcionariosRepository;
 
     @Transactional
-    public void saveProjeto(ProjetoRequesteDto dtoProjeto){
+    public ProjetoResponseDto saveProjeto(ProjetoRequesteDto dtoProjeto){
         List<FuncionarioEntity> funcionario = getFuncionarios(dtoProjeto.getIdFuncionario());
 
         var projetos = new ProjetoEntity();
@@ -34,7 +34,8 @@ public class ProjetoService {
         projetos.setPrazoFinalizacao(dtoProjeto.getPrazoFinal());
         projetos.getFuncionario().addAll(funcionario);
 
-        projetoRepository.save(projetos);
+        ProjetoEntity projetoEntity = projetoRepository.save(projetos);
+        return toResponse(projetoEntity);
     }
 
 
