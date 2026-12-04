@@ -24,10 +24,10 @@ public class EnderecoController {
 
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Criar Endereco", description = "Metodo responsavel pela criacao de enderecos para funcionarios")
-    public void saveEndereco(@Valid @RequestBody EnderecoRequestDto dto){
-        enderecoService.saveEndereco(dto);
+    public ResponseEntity<EnderecoResponseDto> saveEndereco(@Valid @RequestBody EnderecoRequestDto dto){
+        EnderecoResponseDto enderecoResponseDto = enderecoService.saveEndereco(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(enderecoResponseDto);
     }
 
 

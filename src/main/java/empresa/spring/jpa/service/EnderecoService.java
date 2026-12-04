@@ -23,7 +23,7 @@ public class EnderecoService {
     private final FuncionariosRepository funcionariosRepository;
 
 
-    public void saveEndereco(EnderecoRequestDto dtoEndereco){
+    public EnderecoResponseDto saveEndereco(EnderecoRequestDto dtoEndereco){
         FuncionarioEntity funcionario = funcionariosRepository.findById(dtoEndereco.getIdFuncionario())
                 .orElseThrow(() -> new BadRequestExceptionHandler("Este id nao existe pode receber este endereco"));
 
@@ -42,7 +42,8 @@ public class EnderecoService {
                .build();
 
        funcionario.setEndereco(enderecoEntity);
-       funcionariosRepository.save(funcionario);
+       FuncionarioEntity funcionarioEntity = funcionariosRepository.save(funcionario);
+       return toResponse(funcionarioEntity.getEndereco());
 
     }
 
