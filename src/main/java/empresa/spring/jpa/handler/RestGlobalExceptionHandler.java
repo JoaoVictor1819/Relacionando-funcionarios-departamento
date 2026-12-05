@@ -11,6 +11,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,7 +24,7 @@ public class RestGlobalExceptionHandler{
         RestErroMenssage restErro = RestErroMenssage.builder()
                 .menssage(ex.getMessage())
                 .status(HttpStatus.NOT_FOUND)
-                .data(new Date())
+                .timestamp(LocalDateTime.now())
                 .build();
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(restErro);
     }
@@ -33,7 +34,7 @@ public class RestGlobalExceptionHandler{
         RestErroMenssage erroMenssage = RestErroMenssage.builder()
                 .menssage(ex.getMessage())
                 .status(HttpStatus.BAD_REQUEST)
-                .data(new Date())
+                .timestamp(LocalDateTime.now())
                 .build();
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erroMenssage);
     }
@@ -43,7 +44,7 @@ public class RestGlobalExceptionHandler{
         RestErroMenssage erroMenssage = RestErroMenssage.builder()
                 .menssage(ex.getMessage())
                 .status(HttpStatus.NO_CONTENT)
-                .data(new Date())
+                .timestamp(LocalDateTime.now())
                 .build();
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(erroMenssage);
     }
@@ -53,7 +54,7 @@ public class RestGlobalExceptionHandler{
         RestErroMenssage restErroMenssage = RestErroMenssage.builder()
                 .menssage("Formato de data inválido!. Formato aceito: dd/MM/yyyy")
                 .status(HttpStatus.BAD_REQUEST)
-                .data(new Date())
+                .timestamp(LocalDateTime.now())
                 .build();
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(restErroMenssage);
     }
