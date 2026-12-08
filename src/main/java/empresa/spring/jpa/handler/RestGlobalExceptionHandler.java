@@ -21,32 +21,32 @@ public class RestGlobalExceptionHandler{
 
     @ExceptionHandler(ResouceExceptionHandler.class)
     public ResponseEntity<RestErroMenssage> resouceExceptionHandler(ResouceExceptionHandler ex){
-        RestErroMenssage restErro = RestErroMenssage.builder()
+        RestErroMenssage restErroMenssage = RestErroMenssage.builder()
                 .menssage(ex.getMessage())
                 .status(HttpStatus.NOT_FOUND)
                 .timestamp(LocalDateTime.now())
                 .build();
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(restErro);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(restErroMenssage);
     }
 
     @ExceptionHandler(BadRequestExceptionHandler.class)
     public ResponseEntity<RestErroMenssage> badRequestExceptionHandler(BadRequestExceptionHandler ex){
-        RestErroMenssage erroMenssage = RestErroMenssage.builder()
+        RestErroMenssage restErroMenssage = RestErroMenssage.builder()
                 .menssage(ex.getMessage())
                 .status(HttpStatus.BAD_REQUEST)
                 .timestamp(LocalDateTime.now())
                 .build();
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erroMenssage);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(restErroMenssage);
     }
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<RestErroMenssage> runtimeExceptionHandler(RuntimeException ex){
-        RestErroMenssage erroMenssage = RestErroMenssage.builder()
+        RestErroMenssage restErroMenssage = RestErroMenssage.builder()
                 .menssage(ex.getMessage())
                 .status(HttpStatus.NO_CONTENT)
                 .timestamp(LocalDateTime.now())
                 .build();
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(erroMenssage);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(restErroMenssage);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

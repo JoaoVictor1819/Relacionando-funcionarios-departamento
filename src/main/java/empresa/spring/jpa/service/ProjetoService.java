@@ -34,6 +34,8 @@ public class ProjetoService {
         projetos.setPrazoFinalizacao(dtoProjeto.getPrazoFinal());
         projetos.getFuncionario().addAll(funcionario);
 
+
+
         ProjetoEntity projetoEntity = projetoRepository.save(projetos);
         return toResponse(projetoEntity);
     }

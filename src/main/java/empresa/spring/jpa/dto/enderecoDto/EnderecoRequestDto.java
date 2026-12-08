@@ -2,6 +2,7 @@ package empresa.spring.jpa.dto.enderecoDto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @Getter
@@ -13,6 +14,7 @@ import lombok.*;
 public class EnderecoRequestDto {
 
     @NotBlank(message = "O cep e um campo obrigatorio!")
+    @Size(min = 8, max = 8, message = "O cep deve ter 8 caracteres")
     public String cep;
 
     @NotBlank(message = "O estado e um campo obrigatorio!")
