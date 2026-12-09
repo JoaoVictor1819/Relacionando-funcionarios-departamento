@@ -2,6 +2,7 @@ package empresa.spring.jpa.entity.funcionarios;
 
 
 import empresa.spring.jpa.dto.funcionariosDto.FuncionariosRequestDto;
+import empresa.spring.jpa.entity.Roles.RolesEntity;
 import empresa.spring.jpa.entity.departamento.DepartamentoEntity;
 import empresa.spring.jpa.entity.endereco.EnderecoEntity;
 import empresa.spring.jpa.entity.projetos.ProjetoEntity;
@@ -61,6 +62,13 @@ public class FuncionarioEntity implements UserDetails {
     @ManyToMany(mappedBy = "funcionario",fetch = FetchType.LAZY)
     public Set<ProjetoEntity> projeto = new HashSet<>();
 
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "funcionario_roles",
+            joinColumns = @JoinColumn(name = "funcionario_id"),
+            inverseJoinColumns = @JoinColumn(name = "roles_id"))
+    public Set<RolesEntity> roles = new HashSet<>();
+
     public FuncionarioEntity(FuncionariosRequestDto dto) {
         this.nome = dto.nome;
         this.idade = dto.idade;
@@ -70,17 +78,17 @@ public class FuncionarioEntity implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return roles;
     }
 
     @Override
     public @Nullable String getPassword() {
-        return "";
+        return senha;
     }
 
     @Override
     public String getUsername() {
-        return "";
+        return email;
     }
 
     @Override
