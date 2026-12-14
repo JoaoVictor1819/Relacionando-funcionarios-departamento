@@ -47,14 +47,13 @@ public class TokenProvider {
         try {
             getClaims(token);
             return true;
-        }catch (Exception e){
+        } catch (Exception e) {
             return false;
         }
+
     }
-
-
     //Extrair informações do token
-    private String getUsernameFromToken(String token) {
+    public String getUsernameFromToken(String token) {
         return getClaims(token).getSubject();
     }
 

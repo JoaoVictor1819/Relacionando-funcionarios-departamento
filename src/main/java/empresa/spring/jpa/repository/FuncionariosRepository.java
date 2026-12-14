@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.NativeQuery;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.List;
 import java.util.Optional;
@@ -34,4 +35,6 @@ public interface FuncionariosRepository extends JpaRepository<FuncionarioEntity,
             countQuery = "SELECT COUNT(*) FROM funcionarios"
     )
     Page<FuncionarioResumoProjection> getAllFuncionarioPage(Pageable pegeable);
+
+    Optional<UserDetails> findByEmail(String username);
 }
