@@ -53,7 +53,6 @@ public class TokenProvider {
     }
 
 
-
     //Extrair informações do token
     private String getUsernameFromToken(String token) {
         return getClaims(token).getSubject();
