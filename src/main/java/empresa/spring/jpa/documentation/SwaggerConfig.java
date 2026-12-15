@@ -1,4 +1,4 @@
-package empresa.spring.jpa.config;
+package empresa.spring.jpa.documentation;
 
 
 import io.swagger.v3.oas.models.OpenAPI;
