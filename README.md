@@ -5,6 +5,7 @@
 - Departamento 
 - Projetos
 - Endereco de funcionarios
+- Roles 
 
 ### este sistema busca mostrar uma das principais coisa de uma api que sao os relacionamentos jpa e nessa api foram explorados as principais relacoes:
 - @OneToOne 
@@ -26,4 +27,5 @@
 - Drives para poder o banco de dados mysql
 ### lombok
 - Aumentar a produtividade e reduzir a vebosidade do codigo
-
+### Spring Security
+- Para segurança da API Rest e controle de permissões e hierarquia 
