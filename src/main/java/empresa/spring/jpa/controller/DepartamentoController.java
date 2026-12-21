@@ -2,7 +2,6 @@ package empresa.spring.jpa.controller;
 
 import empresa.spring.jpa.dto.departamentoDto.DepartamentoRequestDto;
 import empresa.spring.jpa.dto.departamentoDto.DepartamentoResponseDto;
-import empresa.spring.jpa.entity.departamento.DepartamentoEntity;
 import empresa.spring.jpa.service.DepartamentoSevice;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
