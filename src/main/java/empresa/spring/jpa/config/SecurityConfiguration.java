@@ -36,7 +36,7 @@ public class SecurityConfiguration {
                                 response.setStatus(HttpStatus.FORBIDDEN.value());
                         }))
                 .authorizeHttpRequests(auth ->
-                        auth.requestMatchers("/funcionarios/**").permitAll()
+                        auth.requestMatchers("/v1/funcionarios/**").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
