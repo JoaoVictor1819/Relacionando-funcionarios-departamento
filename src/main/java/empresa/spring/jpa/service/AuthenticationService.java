@@ -46,6 +46,9 @@ public class AuthenticationService {
     }
 
 
+
+
+
     public void validarEmail(String email){
         if (funcionariosRepository.existsByEmail(email)) {
             throw new BadRequestExceptionHandler("Email ja existente");
