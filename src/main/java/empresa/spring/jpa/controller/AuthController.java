@@ -6,6 +6,8 @@ import empresa.spring.jpa.dto.RegisterRequestDto;
 import empresa.spring.jpa.service.AuthenticationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,8 +18,9 @@ public class AuthController {
     private final AuthenticationService authenticationService;
 
     @PostMapping("/register")
-    public void register(@RequestBody @Valid RegisterRequestDto registerRequestDto)throws  Exception{
-        authenticationService.resgister(registerRequestDto);
+    public ResponseEntity<Void> register(@RequestBody @Valid RegisterRequestDto registerRequestDto)throws  Exception{
+        authenticationService.register(registerRequestDto);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PostMapping("/Login")

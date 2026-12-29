@@ -43,7 +43,7 @@ public class RestGlobalExceptionHandler{
     public ResponseEntity<RestErroMenssage> runtimeExceptionHandler(RuntimeException ex){
         RestErroMenssage restErroMenssage = RestErroMenssage.builder()
                 .menssage(ex.getMessage())
-                .status(HttpStatus.NO_CONTENT)
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .timestamp(LocalDateTime.now())
                 .build();
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(restErroMenssage);

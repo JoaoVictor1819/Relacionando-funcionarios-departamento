@@ -2,6 +2,6 @@ package empresa.spring.jpa.enums;
 
 public enum RolesTypeEnums {
 
-    FUNCIONARIO,
-    ADMINISTRADOR
+    ROLES_FUNCIONARIO,
+    ROLES_ADMINISTRADOR
 }

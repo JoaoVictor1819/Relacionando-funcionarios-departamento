@@ -46,7 +46,7 @@ public class FuncionarioEntity implements UserDetails {
     @Column(name = "Email_Funcionario", unique = true)
     public String email;
 
-    @Column(name = "Senha_Funcionario", length = 18, unique = true)
+    @Column(name = "Senha_Funcionario", unique = true)
     public String senha;
 
 

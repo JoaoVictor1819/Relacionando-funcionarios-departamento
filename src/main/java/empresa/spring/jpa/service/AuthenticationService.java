@@ -4,14 +4,10 @@ import empresa.spring.jpa.config.TokenProvider;
 import empresa.spring.jpa.dto.LoginRequestDto;
 import empresa.spring.jpa.dto.RegisterRequestDto;
 import empresa.spring.jpa.dto.TokenResponseDto;
-import empresa.spring.jpa.dto.funcionariosDto.FuncionariosRequestDto;
-import empresa.spring.jpa.dto.funcionariosDto.FuncionariosResponseDto;
 import empresa.spring.jpa.entity.Roles.RolesEntity;
-import empresa.spring.jpa.entity.departamento.DepartamentoEntity;
 import empresa.spring.jpa.entity.funcionarios.FuncionarioEntity;
 import empresa.spring.jpa.enums.RolesTypeEnums;
 import empresa.spring.jpa.exception.BadRequestExceptionHandler;
-import empresa.spring.jpa.exception.ResouceExceptionHandler;
 import empresa.spring.jpa.repository.FuncionariosRepository;
 import empresa.spring.jpa.repository.RolesRepository;
 import jakarta.transaction.Transactional;
@@ -39,13 +35,15 @@ public class AuthenticationService {
     private Long expirationTime;
 
     @Transactional
-    public void resgister(RegisterRequestDto dtoRegister) {
+    public void register(RegisterRequestDto dtoRegister) {
+
         validarEmail(dtoRegister.getEmail());
 
-        RolesEntity role = rolesRepository.findByNome(RolesTypeEnums.FUNCIONARIO.name())
+        RolesEntity role = rolesRepository.findByNome(RolesTypeEnums.ROLES_FUNCIONARIO.name())
                 .orElseGet(() -> rolesRepository.save(RolesEntity.builder()
-                        .nome(RolesTypeEnums.FUNCIONARIO.name())
+                        .nome(RolesTypeEnums.ROLES_FUNCIONARIO.name())
                         .build()));
+
 
         funcionariosRepository.save(FuncionarioEntity.builder()
                 .nome(dtoRegister.getNome())
