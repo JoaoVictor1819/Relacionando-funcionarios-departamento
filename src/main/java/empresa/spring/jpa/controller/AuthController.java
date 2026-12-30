@@ -3,6 +3,7 @@ package empresa.spring.jpa.controller;
 
 import empresa.spring.jpa.dto.LoginRequestDto;
 import empresa.spring.jpa.dto.RegisterRequestDto;
+import empresa.spring.jpa.dto.TokenResponseDto;
 import empresa.spring.jpa.service.AuthenticationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,12 +21,13 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<Void> register(@RequestBody @Valid RegisterRequestDto registerRequestDto)throws  Exception{
         authenticationService.register(registerRequestDto);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PostMapping("/Login")
-    public void login(@RequestBody @Valid LoginRequestDto loginRequestDto)throws  Exception{
-        authenticationService.login(loginRequestDto);
+    @PostMapping("/login")
+    public ResponseEntity<TokenResponseDto> login(@RequestBody @Valid LoginRequestDto loginRequestDto)throws  Exception{
+        TokenResponseDto responseDto = authenticationService.login(loginRequestDto);
+        return ResponseEntity.status(HttpStatus.OK).body(responseDto);
     }
 
 }

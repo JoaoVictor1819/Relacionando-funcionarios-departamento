@@ -63,8 +63,8 @@ public class AuthenticationService {
             return new TokenResponseDto(token, expirationTime);
         }catch (BadCredentialsException e){
             throw new BadRequestExceptionHandler("Credenciais inválidas");
-        }catch (Exception e){
-            throw e;
+        }catch (RuntimeException runtimeException){
+            throw runtimeException;
         }
     }
 
