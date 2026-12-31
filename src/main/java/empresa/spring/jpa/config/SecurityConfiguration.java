@@ -39,6 +39,7 @@ public class SecurityConfiguration {
                         }))
                 .authorizeHttpRequests(auth ->
                         auth.requestMatchers(HttpMethod.POST,"/v1/auth/**").permitAll()
+                                .requestMatchers(HttpMethod.POST,"/v1/empresa/departamentos").hasRole("ADMIN")
                                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                                 .anyRequest().authenticated()
                 )
